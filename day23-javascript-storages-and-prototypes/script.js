@@ -89,4 +89,17 @@ console.log(person1)
 person1.greetings();
 person2.greetings();
 
-// create() method pending - carry forward to next session
+// create() method
+const person = {
+    greet: function(){
+        console.log("Hello");
+    }
+};
+
+const student = Object.create(person);
+
+student.name = "Narasimhan";
+
+student.greet();
+
+console.log(student.name);
