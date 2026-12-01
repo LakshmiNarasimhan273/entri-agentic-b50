@@ -219,7 +219,8 @@ async function initCheckoutPage() {
     const validAddress = address.length >= 4;
     const validCity = city.length >= 2;
     const validState = state.length >= 1;
-    const validZip = /^\d{5}$/.test(zip);
+    // Indian standard 6-digit PIN code (cannot start with 0)
+    const validZip = /^[1-9]\d{5}$/.test(zip);
 
     setFieldValidity(firstNameInput, validFirst);
     setFieldValidity(lastNameInput, validLast);

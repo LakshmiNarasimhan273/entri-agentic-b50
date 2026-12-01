@@ -32,8 +32,9 @@ export function calculateTotals(resolvedItems, promoCode = '') {
   const itemCount = resolvedItems.reduce((sum, item) => sum + Number(item.qty), 0);
   const promoApplied = (promoCode || '').trim().toUpperCase() === 'SAVE10';
   const discount = promoApplied ? round2(subtotal * 0.1) : 0;
-  const shipping = subtotal === 0 ? 0 : subtotal >= 50 ? 0 : 5;
-  const tax = round2(subtotal * 0.08);
+  // Indian standard: Free shipping on orders >= ₹999, otherwise ₹99; 18% GST
+  const shipping = subtotal === 0 ? 0 : subtotal >= 999 ? 0 : 99;
+  const tax = round2(subtotal * 0.18);
   const total = round2(subtotal - discount + shipping + tax);
 
   return {
@@ -168,7 +169,7 @@ async function initCartPage() {
     if (shippingVal) {
       if (totals.shipping === 0) {
         shippingVal.className = 'text-success fw-semibold';
-        shippingVal.textContent = 'FREE ($0.00)';
+        shippingVal.textContent = 'FREE (₹0.00)';
       } else {
         shippingVal.className = 'fw-semibold text-dark';
         shippingVal.textContent = formatPrice(totals.shipping);

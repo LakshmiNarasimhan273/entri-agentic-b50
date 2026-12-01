@@ -8,11 +8,14 @@ export const STORAGE_KEYS = {
   PROMO: 'shopsmart_promo',
 };
 
-export const CURRENCY_SYMBOL = '$';
+export const CURRENCY_SYMBOL = '₹';
 
 export function formatPrice(amount) {
   const num = Number(amount) || 0;
-  return `${CURRENCY_SYMBOL}${num.toFixed(2)}`;
+  return `${CURRENCY_SYMBOL}${num.toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 }
 
 export function escapeHtml(str) {
