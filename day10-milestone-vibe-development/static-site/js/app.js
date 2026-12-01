@@ -38,8 +38,12 @@ const PROTECTED_PAGES = new Set([
 
 function getCurrentPageName() {
   const path = window.location.pathname;
-  const segment = path.split('/').pop() || 'index.html';
-  return segment.toLowerCase();
+  let segment = path.split('/').pop() || 'index.html';
+  segment = segment.toLowerCase();
+  if (segment && !segment.endsWith('.html')) {
+    segment = `${segment}.html`;
+  }
+  return segment;
 }
 
 export function getSession() {
