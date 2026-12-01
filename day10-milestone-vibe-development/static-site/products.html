@@ -1,26 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product Catalog - Shopsmart</title>
-  <meta name="description" content="Browse all products on Shopsmart with live category filters, search, and sorting options.">
+  <meta name="description"
+    content="Browse all products on Shopsmart with live category filters, search, and sorting options.">
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+
+<body hidden>
   <header>
     <nav class="navbar navbar-expand-lg navbar-light sticky-top">
       <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
           <span>Shopsmart</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+          aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarMain">
@@ -44,7 +49,8 @@
           <div class="d-flex align-items-center gap-3">
             <a href="auth.html" class="nav-link py-2">Sign In</a>
             <a href="cart.html" class="nav-link position-relative d-inline-flex align-items-center gap-1">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="9" cy="21" r="1"></circle>
                 <circle cx="20" cy="21" r="1"></circle>
                 <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
@@ -60,13 +66,18 @@
 
   <main class="py-4">
     <div class="container">
-      <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+      <div
+        class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
         <div>
           <h1 class="h3 fw-bold text-dark mb-1">Product Catalog</h1>
-          <p class="text-muted small mb-0">Showing 8 featured items across all categories</p>
+          <p class="text-muted small mb-0" id="catalog-count">Loading products...</p>
         </div>
-        <button class="btn btn-outline-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas" aria-controls="filterOffcanvas">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+        <button class="btn btn-outline-primary d-lg-none" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#filterOffcanvas" aria-controls="filterOffcanvas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="me-1" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
           Filter Catalog
         </button>
       </div>
@@ -76,10 +87,11 @@
         <aside class="col-lg-3 d-none d-lg-block">
           <div class="card p-3 border shadow-sm sticky-top" style="top: 80px;">
             <h2 class="h6 fw-bold text-dark mb-3">Filters</h2>
-            <form action="#" method="GET">
+            <form action="#" method="GET" id="catalogFilterDesktopForm">
               <div class="mb-3">
                 <label for="searchDesktop" class="form-label small fw-semibold">Search</label>
-                <input type="search" class="form-control form-control-sm" id="searchDesktop" placeholder="Search title or details...">
+                <input type="search" class="form-control form-control-sm" id="searchDesktop"
+                  placeholder="Search title or details...">
               </div>
               <div class="mb-3">
                 <label class="form-label small fw-semibold d-block">Category</label>
@@ -107,7 +119,7 @@
               <div class="mb-3">
                 <label for="sortDesktop" class="form-label small fw-semibold">Sort By</label>
                 <select class="form-select form-select-sm" id="sortDesktop">
-                  <option selected>Featured</option>
+                  <option value="default" selected>Featured</option>
                   <option value="price_asc">Price: Low to High</option>
                   <option value="price_desc">Price: High to Low</option>
                   <option value="rating">Top Rated</option>
@@ -119,16 +131,18 @@
         </aside>
 
         <!-- Mobile Offcanvas Filter -->
-        <div class="offcanvas offcanvas-start" tabindex="-1" id="filterOffcanvas" aria-labelledby="filterOffcanvasLabel">
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="filterOffcanvas"
+          aria-labelledby="filterOffcanvasLabel">
           <div class="offcanvas-header">
             <h2 class="h5 offcanvas-title fw-bold" id="filterOffcanvasLabel">Filter Catalog</h2>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
           </div>
           <div class="offcanvas-body">
-            <form action="#" method="GET">
+            <form action="#" method="GET" id="catalogFilterMobileForm">
               <div class="mb-3">
                 <label for="searchMobile" class="form-label small fw-semibold">Search</label>
-                <input type="search" class="form-control form-control-sm" id="searchMobile" placeholder="Search title or details...">
+                <input type="search" class="form-control form-control-sm" id="searchMobile"
+                  placeholder="Search title or details...">
               </div>
               <div class="mb-3">
                 <label class="form-label small fw-semibold d-block">Category</label>
@@ -156,9 +170,10 @@
               <div class="mb-3">
                 <label for="sortMobile" class="form-label small fw-semibold">Sort By</label>
                 <select class="form-select form-select-sm" id="sortMobile">
-                  <option selected>Featured</option>
+                  <option value="default" selected>Featured</option>
                   <option value="price_asc">Price: Low to High</option>
                   <option value="price_desc">Price: High to Low</option>
+                  <option value="rating">Top Rated</option>
                 </select>
               </div>
               <button type="button" class="btn btn-primary btn-sm w-100 mb-2" data-bs-dismiss="offcanvas">Apply</button>
@@ -167,9 +182,9 @@
           </div>
         </div>
 
-        <!-- Product Grid (8 items, with 1 disabled out-of-stock card) -->
+        <!-- Product Grid -->
         <section class="col-lg-9">
-          <div class="row g-4">
+          <div class="row g-4" id="catalog-products-grid">
             <!-- Product 1: p001 -->
             <div class="col-12 col-sm-6 col-md-4">
               <div class="card h-100 product-card">
@@ -249,7 +264,8 @@
                   </div>
                   <div class="d-grid gap-2 mt-3">
                     <a href="product-detail.html" class="btn btn-outline-secondary btn-sm">View Details</a>
-                    <button type="button" class="btn btn-secondary btn-sm" disabled aria-disabled="true">Out of Stock</button>
+                    <button type="button" class="btn btn-secondary btn-sm" disabled aria-disabled="true">Out of
+                      Stock</button>
                   </div>
                 </div>
               </div>
@@ -264,7 +280,8 @@
                     <span class="small text-warning fw-bold">★ 4.6</span>
                   </div>
                   <h3 class="h6 fw-bold card-title mb-1">Classic Denim Jacket</h3>
-                  <p class="text-muted small flex-grow-1">Standard regular fit durable denim with antique brass buttons.</p>
+                  <p class="text-muted small flex-grow-1">Standard regular fit durable denim with antique brass buttons.
+                  </p>
                   <div class="d-flex justify-content-between align-items-center mt-2">
                     <span class="fs-5 fw-bold text-dark">$59.00</span>
                   </div>
@@ -285,7 +302,8 @@
                     <span class="small text-warning fw-bold">★ 4.7</span>
                   </div>
                   <h3 class="h6 fw-bold card-title mb-1">Running Sneakers</h3>
-                  <p class="text-muted small flex-grow-1">Engineered mesh upper with responsive shock-absorbing cushioning.</p>
+                  <p class="text-muted small flex-grow-1">Engineered mesh upper with responsive shock-absorbing
+                    cushioning.</p>
                   <div class="d-flex justify-content-between align-items-center mt-2">
                     <span class="fs-5 fw-bold text-dark">$89.99</span>
                   </div>
@@ -306,7 +324,8 @@
                     <span class="small text-warning fw-bold">★ 4.6</span>
                   </div>
                   <h3 class="h6 fw-bold card-title mb-1">Aroma Diffuser</h3>
-                  <p class="text-muted small flex-grow-1">300ml capacity ultrasonic diffuser with automatic safety shut-off.</p>
+                  <p class="text-muted small flex-grow-1">300ml capacity ultrasonic diffuser with automatic safety
+                    shut-off.</p>
                   <div class="d-flex justify-content-between align-items-center mt-2">
                     <span class="fs-5 fw-bold text-dark">$34.99</span>
                   </div>
@@ -327,7 +346,8 @@
                     <span class="small text-warning fw-bold">★ 4.4</span>
                   </div>
                   <h3 class="h6 fw-bold card-title mb-1">Polarized Sunglasses</h3>
-                  <p class="text-muted small flex-grow-1">UV400 protection polarized lenses with durable acetate frame.</p>
+                  <p class="text-muted small flex-grow-1">UV400 protection polarized lenses with durable acetate frame.
+                  </p>
                   <div class="d-flex justify-content-between align-items-center mt-2">
                     <span class="fs-5 fw-bold text-dark">$29.50</span>
                   </div>
@@ -349,14 +369,16 @@
       <div class="row g-4 mb-4">
         <div class="col-12 col-md-4">
           <div class="d-flex align-items-center gap-2 mb-2">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" class="text-primary" aria-hidden="true">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
             <span class="fs-5 fw-bold text-dark">Shopsmart</span>
           </div>
-          <p class="text-muted small">Your modern, trusted destination for electronics, fashion, home essentials, and curated accessories. Fast delivery and premium quality guaranteed.</p>
+          <p class="text-muted small">Your modern, trusted destination for electronics, fashion, home essentials, and
+            curated accessories. Fast delivery and premium quality guaranteed.</p>
         </div>
         <div class="col-6 col-md-2">
           <h2 class="fs-6 fw-bold text-dark mb-3">Shop</h2>
@@ -384,7 +406,8 @@
           </ul>
         </div>
       </div>
-      <div class="border-top pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center text-muted small">
+      <div
+        class="border-top pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center text-muted small">
         <p class="mb-2 mb-sm-0">&copy; 2026 Shopsmart Inc. All rights reserved.</p>
         <div class="d-flex gap-3">
           <a href="support.html">Privacy Policy</a>
@@ -396,5 +419,8 @@
   </footer>
 
   <script src="js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/products.js"></script>
 </body>
+
 </html>

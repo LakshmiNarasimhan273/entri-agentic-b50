@@ -1,0 +1,290 @@
+[
+  {
+    "id": "p001",
+    "title": "Wireless Headphones",
+    "description": "Premium over-ear active noise-cancelling headphones with 30-hour battery life and plush memory foam earcups.",
+    "price": 79.99,
+    "category": "Electronics",
+    "stock": 25,
+    "imageUrl": "assets/images/p001.svg",
+    "rating": 4.5,
+    "specs": {
+      "Battery Life": "30 hours (ANC on)",
+      "Weight": "250g",
+      "Connectivity": "Bluetooth 5.3 + 3.5mm AUX",
+      "Charging": "USB-C Quick Charge"
+    },
+    "featured": true,
+    "isNew": false
+  },
+  {
+    "id": "p002",
+    "title": "Smart Watch Pro",
+    "description": "AMOLED fitness tracker with continuous heart-rate monitoring, GPS, and 50m water resistance.",
+    "price": 149.99,
+    "category": "Electronics",
+    "stock": 18,
+    "imageUrl": "assets/images/p002.svg",
+    "rating": 4.8,
+    "specs": {
+      "Display": "1.43-inch AMOLED",
+      "Water Resistance": "5 ATM (50m)",
+      "Battery Life": "14 days",
+      "Sensors": "Heart Rate, SpO2, GPS"
+    },
+    "featured": true,
+    "isNew": false
+  },
+  {
+    "id": "p003",
+    "title": "4K Action Camera",
+    "description": "Ultra HD 60fps waterproof action camera with electronic image stabilization and ultra-wide lens.",
+    "price": 119.50,
+    "category": "Electronics",
+    "stock": 12,
+    "imageUrl": "assets/images/p003.svg",
+    "rating": 4.3,
+    "specs": {
+      "Video": "4K at 60fps",
+      "Waterproof": "Up to 30m with case",
+      "Stabilization": "6-axis EIS",
+      "Storage": "microSD up to 256GB"
+    },
+    "featured": false,
+    "isNew": true
+  },
+  {
+    "id": "p004",
+    "title": "Bluetooth Speaker",
+    "description": "IPX7 waterproof portable speaker delivering 360-degree rich bass audio and 12-hour playtime.",
+    "price": 39.99,
+    "category": "Electronics",
+    "stock": 0,
+    "imageUrl": "assets/images/p004.svg",
+    "rating": 4.1,
+    "specs": {
+      "Output": "20W Stereo",
+      "Waterproof": "IPX7",
+      "Playtime": "12 hours",
+      "Weight": "480g"
+    },
+    "featured": false,
+    "isNew": false
+  },
+  {
+    "id": "p005",
+    "title": "Classic Denim Jacket",
+    "description": "100% cotton durable washed denim jacket with relaxed modern fit and antique brass buttons.",
+    "price": 59.00,
+    "category": "Fashion",
+    "stock": 20,
+    "imageUrl": "assets/images/p005.svg",
+    "rating": 4.6,
+    "specs": {
+      "Material": "100% Organic Cotton Denim",
+      "Fit": "Relaxed Regular Fit",
+      "Care": "Machine Wash Cold",
+      "Closure": "Antique Brass Buttons"
+    },
+    "featured": true,
+    "isNew": false
+  },
+  {
+    "id": "p006",
+    "title": "Running Sneakers",
+    "description": "Ultra-lightweight breathable engineered mesh running shoes with responsive EVA cushioned soles.",
+    "price": 89.99,
+    "category": "Fashion",
+    "stock": 15,
+    "imageUrl": "assets/images/p006.svg",
+    "rating": 4.7,
+    "specs": {
+      "Upper": "Breathable Knit Mesh",
+      "Midsole": "High-Rebound EVA Foam",
+      "Weight": "235g per shoe",
+      "Terrain": "Road & Track"
+    },
+    "featured": false,
+    "isNew": true
+  },
+  {
+    "id": "p007",
+    "title": "Merino Wool Sweater",
+    "description": "Soft temperature-regulating fine merino wool crewneck sweater ideal for layering in any season.",
+    "price": 74.50,
+    "category": "Fashion",
+    "stock": 14,
+    "imageUrl": "assets/images/p007.svg",
+    "rating": 4.5,
+    "specs": {
+      "Material": "100% Extra-Fine Merino Wool",
+      "Neckline": "Ribbed Crewneck",
+      "Weight": "Midweight 220gsm",
+      "Origin": "Ethically Sourced"
+    },
+    "featured": false,
+    "isNew": false
+  },
+  {
+    "id": "p008",
+    "title": "Linen Casual Shirt",
+    "description": "Breezy pre-washed European linen button-down shirt tailored for effortless warm-weather comfort.",
+    "price": 45.00,
+    "category": "Fashion",
+    "stock": 22,
+    "imageUrl": "assets/images/p008.svg",
+    "rating": 4.4,
+    "specs": {
+      "Material": "100% European Linen",
+      "Fit": "Tailored Casual",
+      "Collar": "Spread Collar",
+      "Care": "Gentle Wash"
+    },
+    "featured": false,
+    "isNew": false
+  },
+  {
+    "id": "p009",
+    "title": "Aroma Diffuser",
+    "description": "Ceramic ultrasonic essential oil diffuser (300ml) with ambient warm glow and auto shut-off.",
+    "price": 34.99,
+    "category": "Home",
+    "stock": 30,
+    "imageUrl": "assets/images/p009.svg",
+    "rating": 4.6,
+    "specs": {
+      "Capacity": "300ml",
+      "Runtime": "Up to 10 hours",
+      "Material": "Matte Ceramic & BPA-Free PP",
+      "Safety": "Auto Shut-Off"
+    },
+    "featured": true,
+    "isNew": false
+  },
+  {
+    "id": "p010",
+    "title": "Memory Foam Pillow",
+    "description": "Ergonomic contour cervical neck support pillow wrapped in a cooling, removable bamboo cover.",
+    "price": 49.99,
+    "category": "Home",
+    "stock": 19,
+    "imageUrl": "assets/images/p010.svg",
+    "rating": 4.5,
+    "specs": {
+      "Core": "CertiPUR-US Memory Foam",
+      "Cover": "Washable Bamboo Viscose",
+      "Dimensions": "60 x 35 x 12 cm",
+      "Support": "Side & Back Sleepers"
+    },
+    "featured": false,
+    "isNew": true
+  },
+  {
+    "id": "p011",
+    "title": "Pour-Over Coffee Maker",
+    "description": "Borosilicate glass carafe with reusable stainless steel micro-mesh filter for clean, rich coffee.",
+    "price": 28.99,
+    "category": "Home",
+    "stock": 27,
+    "imageUrl": "assets/images/p011.svg",
+    "rating": 4.7,
+    "specs": {
+      "Capacity": "600ml (4 Cups)",
+      "Material": "Borosilicate Glass + Wood Collar",
+      "Filter": "Dual-Layer Stainless Steel",
+      "Dishwasher Safe": "Carafe Only"
+    },
+    "featured": false,
+    "isNew": false
+  },
+  {
+    "id": "p012",
+    "title": "Smart LED Desk Lamp",
+    "description": "Dimmable architectural LED desk lamp with 5 color temperatures, touch controls, and USB charging port.",
+    "price": 42.00,
+    "category": "Home",
+    "stock": 16,
+    "imageUrl": "assets/images/p012.svg",
+    "rating": 4.4,
+    "specs": {
+      "Brightness": "800 Lumens (CRI 95+)",
+      "Color Temp": "2700K - 6500K",
+      "Power": "12W LED + 5V USB-A Out",
+      "Material": "Anodized Aluminum"
+    },
+    "featured": false,
+    "isNew": false
+  },
+  {
+    "id": "p013",
+    "title": "Polarized Sunglasses",
+    "description": "UV400 protection polarizedTAC lenses set in a lightweight handcrafted acetate frame.",
+    "price": 29.50,
+    "category": "Accessories",
+    "stock": 35,
+    "imageUrl": "assets/images/p013.svg",
+    "rating": 4.4,
+    "specs": {
+      "Lens": "Polarized TAC UV400",
+      "Frame": "Handcrafted Acetate",
+      "Bridge Width": "18mm",
+      "Includes": "Microfiber Pouch & Case"
+    },
+    "featured": false,
+    "isNew": false
+  },
+  {
+    "id": "p014",
+    "title": "Travel Backpack",
+    "description": "Water-resistant 28L commuter & travel backpack with padded 16-inch laptop sleeve and luggage strap.",
+    "price": 69.99,
+    "category": "Accessories",
+    "stock": 11,
+    "imageUrl": "assets/images/p014.svg",
+    "rating": 4.8,
+    "specs": {
+      "Capacity": "28 Liters",
+      "Laptop Fit": "Up to 16 inches",
+      "Material": "Recycled Ripstop Nylon",
+      "Weight": "890g"
+    },
+    "featured": false,
+    "isNew": true
+  },
+  {
+    "id": "p015",
+    "title": "Minimalist Leather Wallet",
+    "description": "Full-grain vegetable-tanned leather bifold wallet with RFID-blocking lining and quick-pull card slot.",
+    "price": 35.00,
+    "category": "Accessories",
+    "stock": 40,
+    "imageUrl": "assets/images/p015.svg",
+    "rating": 4.6,
+    "specs": {
+      "Material": "Full-Grain Leather",
+      "Capacity": "8-10 Cards + Flat Bills",
+      "Protection": "RFID Blocking",
+      "Dimensions": "10.5 x 8.0 x 1.0 cm"
+    },
+    "featured": false,
+    "isNew": false
+  },
+  {
+    "id": "p016",
+    "title": "Insulated Steel Tumbler",
+    "description": "Double-wall vacuum insulated 20oz stainless steel tumbler that keeps drinks cold 24h or hot 12h.",
+    "price": 24.99,
+    "category": "Accessories",
+    "stock": 28,
+    "imageUrl": "assets/images/p016.svg",
+    "rating": 4.7,
+    "specs": {
+      "Capacity": "20 oz (590ml)",
+      "Material": "18/8 Food-Grade Stainless Steel",
+      "Insulation": "Double-Wall Vacuum",
+      "Lid": "Splash-Proof Slide Lid"
+    },
+    "featured": false,
+    "isNew": false
+  }
+]

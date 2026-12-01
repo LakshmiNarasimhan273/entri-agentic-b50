@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body hidden>
   <header>
     <nav class="navbar navbar-expand-lg navbar-light sticky-top">
       <div class="container">
@@ -101,7 +101,7 @@
           </div>
           <a href="products.html" class="btn btn-outline-primary btn-sm">View All</a>
         </div>
-        <div class="row g-4">
+        <div class="row g-4" id="featured-products-grid">
           <!-- Item 1: p001 -->
           <div class="col-12 col-sm-6 col-lg-3">
             <div class="card h-100 product-card">
@@ -230,7 +230,7 @@
           </div>
           <a href="products.html" class="btn btn-outline-primary btn-sm">Explore All</a>
         </div>
-        <div class="row g-4">
+        <div class="row g-4" id="new-arrivals-grid">
           <!-- Item 1: p003 -->
           <div class="col-12 col-sm-6 col-lg-3">
             <div class="card h-100 product-card">
@@ -372,5 +372,7 @@
   </footer>
 
   <script src="js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/products.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body hidden>
   <header>
     <nav class="navbar navbar-expand-lg navbar-light sticky-top">
       <div class="container">
@@ -60,6 +60,7 @@
 
   <main class="py-5 bg-light">
     <div class="container">
+      <div id="order-placed-alert" class="alert alert-success d-none mb-4" role="alert"></div>
       <div class="row g-4">
         <!-- User Details Card -->
         <aside class="col-lg-4">
@@ -68,23 +69,23 @@
               <div class="d-inline-flex p-3 rounded-circle bg-primary-subtle text-primary mb-2">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
               </div>
-              <h1 class="h4 fw-bold text-dark mb-0">Narasimhan</h1>
-              <p class="text-muted small mb-0">narasimhan@example.com</p>
+              <h1 class="h4 fw-bold text-dark mb-0" id="profile-name">Member</h1>
+              <p class="text-muted small mb-0" id="profile-email">user@example.com</p>
               <span class="badge bg-success-subtle text-success mt-2">Verified Member</span>
             </div>
             <hr>
             <div class="small">
               <div class="d-flex justify-content-between mb-2">
                 <span class="text-muted">Member Since:</span>
-                <span class="fw-semibold text-dark">January 2026</span>
+                <span class="fw-semibold text-dark" id="profile-member-since">-</span>
               </div>
               <div class="d-flex justify-content-between mb-2">
                 <span class="text-muted">Total Orders:</span>
-                <span class="fw-semibold text-dark">4 orders</span>
+                <span class="fw-semibold text-dark" id="profile-total-orders">0 orders</span>
               </div>
               <div class="d-flex justify-content-between">
                 <span class="text-muted">Default Shipping:</span>
-                <span class="fw-semibold text-dark">San Francisco, CA</span>
+                <span class="fw-semibold text-dark" id="profile-default-shipping">Not set yet</span>
               </div>
             </div>
           </div>
@@ -272,5 +273,7 @@
   </footer>
 
   <script src="js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/profile.js"></script>
 </body>
 </html>

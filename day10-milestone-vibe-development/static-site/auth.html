@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body hidden>
   <header>
     <nav class="navbar navbar-expand-lg navbar-light sticky-top">
       <div class="container">
@@ -120,6 +120,7 @@
                     <div class="mb-3">
                       <label for="registerPassword" class="form-label fw-semibold">Password</label>
                       <input type="password" class="form-control" id="registerPassword" name="password" minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d).{8,}" placeholder="Min 8 chars, 1 letter, 1 number" required>
+                      <div class="invalid-feedback">Password must be at least 8 characters and include a letter and a number.</div>
                       <div class="form-text small">At least 8 characters with letters and numbers.</div>
                     </div>
                     <div class="mb-4">
@@ -191,5 +192,7 @@
   </footer>
 
   <script src="js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/auth.js"></script>
 </body>
 </html>

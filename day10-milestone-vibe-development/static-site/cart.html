@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body hidden>
   <header>
     <nav class="navbar navbar-expand-lg navbar-light sticky-top">
       <div class="container">
@@ -61,7 +61,7 @@
   <main class="py-5">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 fw-bold text-dark mb-0">Shopping Cart (3 items)</h1>
+        <h1 class="h3 fw-bold text-dark mb-0" id="cart-heading">Shopping Cart</h1>
         <a href="#empty-cart" class="text-primary small fw-semibold text-decoration-none" id="previewEmptyLink">Preview empty state</a>
       </div>
 
@@ -92,7 +92,7 @@
                       <th scope="col" class="text-end pe-4">Total</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody id="cart-items-body">
                     <!-- Item 1: Wireless Headphones -->
                     <tr>
                       <td class="ps-4 py-3">
@@ -179,41 +179,41 @@
               <h2 class="h5 fw-bold text-dark mb-3">Order Summary</h2>
 
               <!-- Promo Code Input -->
-              <form action="#" method="POST" class="mb-4">
+              <form action="#" method="POST" class="mb-4" id="promoForm">
                 <label for="promoCode" class="form-label small fw-semibold">Promo Code</label>
                 <div class="input-group">
                   <input type="text" class="form-control text-uppercase" id="promoCode" placeholder="Try SAVE10">
                   <button class="btn btn-outline-primary" type="submit">Apply</button>
                 </div>
-                <div class="form-text small text-success mt-1">Code SAVE10 applied: 10% discount!</div>
+                <div class="form-text small text-muted mt-1" id="promoFeedback">Enter SAVE10 for 10% off.</div>
               </form>
 
-              <!-- Price Breakdown (§3.5 rules: Subtotal $168.49, Discount 10% $16.85, Shipping $0, Tax 8% $13.48, Total $165.12) -->
+              <!-- Price Breakdown -->
               <div class="d-flex justify-content-between mb-2 small">
-                <span class="text-muted">Subtotal (3 items)</span>
-                <span class="fw-semibold text-dark">$168.49</span>
+                <span class="text-muted" id="summary-subtotal-label">Subtotal (0 items)</span>
+                <span class="fw-semibold text-dark" id="summary-subtotal">$0.00</span>
               </div>
-              <div class="d-flex justify-content-between mb-2 small text-success">
+              <div class="d-flex justify-content-between mb-2 small text-success d-none" id="summary-discount-row">
                 <span>Discount (SAVE10 - 10%)</span>
-                <span>-$16.85</span>
+                <span id="summary-discount">-$0.00</span>
               </div>
               <div class="d-flex justify-content-between mb-2 small">
                 <span class="text-muted">Shipping (Over $50)</span>
-                <span class="text-success fw-semibold">FREE ($0.00)</span>
+                <span class="text-success fw-semibold" id="summary-shipping">FREE ($0.00)</span>
               </div>
               <div class="d-flex justify-content-between mb-3 small">
                 <span class="text-muted">Estimated Tax (8%)</span>
-                <span class="fw-semibold text-dark">$13.48</span>
+                <span class="fw-semibold text-dark" id="summary-tax">$0.00</span>
               </div>
 
               <hr>
 
               <div class="d-flex justify-content-between align-items-center mb-4">
                 <span class="fs-5 fw-bold text-dark">Estimated Total</span>
-                <span class="fs-4 fw-bold text-primary">$165.12</span>
+                <span class="fs-4 fw-bold text-primary" id="summary-total">$0.00</span>
               </div>
 
-              <a href="checkout.html" class="btn btn-primary w-100 py-2 fw-semibold">Proceed to Checkout</a>
+              <a href="checkout.html?source=cart" class="btn btn-primary w-100 py-2 fw-semibold">Proceed to Checkout</a>
               <a href="products.html" class="btn btn-outline-secondary w-100 py-2 mt-2 fw-semibold">Continue Shopping</a>
             </div>
           </div>
@@ -274,5 +274,7 @@
   </footer>
 
   <script src="js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/cart.js"></script>
 </body>
 </html>

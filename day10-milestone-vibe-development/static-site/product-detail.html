@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body hidden>
   <header>
     <nav class="navbar navbar-expand-lg navbar-light sticky-top">
       <div class="container">
@@ -64,12 +64,21 @@
       <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="home.html">Home</a></li>
-          <li class="breadcrumb-item"><a href="products.html">Electronics</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Wireless Headphones</li>
+          <li class="breadcrumb-item"><a href="products.html" id="detail-breadcrumb-category">Catalog</a></li>
+          <li class="breadcrumb-item active" aria-current="page" id="detail-breadcrumb-title">Product</li>
         </ol>
       </nav>
 
-      <div class="row g-5">
+      <!-- Not Found State -->
+      <div id="product-not-found" class="card p-5 text-center border shadow-sm d-none">
+        <h1 class="h3 fw-bold text-dark mb-2">Product Not Found</h1>
+        <p class="text-muted mb-4">The product you are looking for does not exist or may have been removed.</p>
+        <div>
+          <a href="products.html" class="btn btn-primary">Browse Catalog</a>
+        </div>
+      </div>
+
+      <div class="row g-5" id="product-detail-wrapper">
         <!-- Gallery Section -->
         <section class="col-lg-6">
           <div class="card p-3 mb-3 border text-center shadow-sm">
@@ -94,26 +103,25 @@
 
         <!-- Product Information Section -->
         <section class="col-lg-6">
-          <span class="badge bg-primary-subtle text-primary mb-2">Electronics</span>
-          <h1 class="display-6 fw-bold text-dark mb-2">Wireless Noise-Cancelling Headphones</h1>
+          <span class="badge bg-primary-subtle text-primary mb-2" id="detail-category">Electronics</span>
+          <h1 class="display-6 fw-bold text-dark mb-2" id="detail-title">Wireless Noise-Cancelling Headphones</h1>
           
           <div class="d-flex align-items-center gap-2 mb-3">
-            <span class="text-warning fw-bold">★★★★☆</span>
-            <span class="fw-semibold text-dark">4.5</span>
-            <span class="text-muted small">(128 verified ratings)</span>
-            <span class="badge bg-success-subtle text-success ms-2">In Stock (25 available)</span>
+            <span class="text-warning fw-bold">★</span>
+            <span class="fw-semibold text-dark" id="detail-rating">4.5</span>
+            <span class="badge bg-success-subtle text-success ms-2" id="detail-stock">In Stock (25 available)</span>
           </div>
 
-          <div class="fs-2 fw-bold text-primary mb-3">$79.99</div>
+          <div class="fs-2 fw-bold text-primary mb-3" id="detail-price">$79.99</div>
 
-          <p class="text-muted mb-4">Experience acoustic clarity and silence with advanced active noise cancellation, custom 40mm neodymium drivers, and plush memory foam earcups designed for all-day comfort.</p>
+          <p class="text-muted mb-4" id="detail-description">Experience acoustic clarity and silence with advanced active noise cancellation, custom 40mm neodymium drivers, and plush memory foam earcups designed for all-day comfort.</p>
 
           <!-- Specifications Table -->
           <div class="mb-4">
             <h2 class="h5 fw-bold text-dark mb-3">Technical Specifications</h2>
             <div class="table-responsive">
               <table class="table table-bordered table-striped small">
-                <tbody>
+                <tbody id="detail-specs-body">
                   <tr>
                     <th scope="row" class="w-35 bg-light">Battery Life</th>
                     <td>30 hours (ANC on), 45 hours (ANC off)</td>
@@ -141,17 +149,17 @@
               <div class="d-flex align-items-center gap-3 mb-3">
                 <label for="quantitySelect" class="fw-semibold text-dark mb-0">Quantity:</label>
                 <div class="input-group quantity-control">
-                  <button class="btn btn-outline-secondary" type="button" aria-label="Decrease quantity">-</button>
+                  <button class="btn btn-outline-secondary" type="button" id="qty-decrease" aria-label="Decrease quantity">-</button>
                   <input type="number" class="form-control text-center" id="quantitySelect" name="qty" value="1" min="1" max="10" aria-label="Item quantity">
-                  <button class="btn btn-outline-secondary" type="button" aria-label="Increase quantity">+</button>
+                  <button class="btn btn-outline-secondary" type="button" id="qty-increase" aria-label="Increase quantity">+</button>
                 </div>
               </div>
               <div class="d-flex flex-column flex-sm-row gap-3">
-                <a href="cart.html" class="btn btn-primary flex-grow-1 py-2 d-inline-flex justify-content-center align-items-center gap-2">
+                <button type="button" id="detail-add-to-cart" class="btn btn-primary flex-grow-1 py-2 d-inline-flex justify-content-center align-items-center gap-2">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                   <span>Add to Cart</span>
-                </a>
-                <a href="checkout.html" class="btn btn-accent flex-grow-1 py-2 d-inline-flex justify-content-center align-items-center gap-2">
+                </button>
+                <a href="checkout.html?source=buy" id="detail-buy-now" class="btn btn-accent flex-grow-1 py-2 d-inline-flex justify-content-center align-items-center gap-2">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
                   <span>Buy Now</span>
                 </a>
@@ -216,5 +224,7 @@
   </footer>
 
   <script src="js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/products.js"></script>
 </body>
 </html>

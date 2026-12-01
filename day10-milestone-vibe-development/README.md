@@ -4,9 +4,21 @@ Shopsmart is a modern, responsive e-commerce web platform built across five sequ
 
 ---
 
-## Active Milestone: Milestone 1 — Static UI (HTML5, CSS3 & Bootstrap)
+## Active Milestone: Milestone 2 — Vanilla JavaScript & Web Storage
 
-In Milestone 1, the complete responsive static user interface for Shopsmart is implemented across 9 pages with no custom JavaScript, utilizing Bootstrap 5.3.3 components via declarative `data-bs-*` attributes and vanilla CSS custom properties.
+In Milestone 2, `static-site/` is made fully interactive using Vanilla JavaScript (ES2020+ modules) and `localStorage` with no frameworks, build step, or backend.
+
+### Milestone 2 Additions
+
+- `static-site/js/data/products.json` — 16-product catalog across 4 categories (`Electronics`, `Fashion`, `Home`, `Accessories`), with featured items, new arrivals, and out-of-stock handling.
+- `static-site/js/app.js` — Route auth guard (`<body hidden>` until verified), 24h session management, navbar greeting/logout, and cross-tab `#cart-badge` sync.
+- `static-site/js/auth.js` — Client-side validation (`is-invalid`) for Login & Register, duplicate email rejection, and mock user storage in `localStorage`.
+- `static-site/js/products.js` — Dynamic home grids, debounced (250ms) search, category filter, sort, and `?id=` product detail with quantity controls and Buy Now.
+- `static-site/js/cart.js` — Persistent cart (`shopsmart_cart`), quantity controls (1 to `min(stock, 10)`), `SAVE10` promo code, pricing rules, and empty-cart state.
+- `static-site/js/checkout.js` — Supports `?source=cart` and `?source=buy&id=<id>&qty=<n>`, shipping/card validation (`4242 4242 4242 4242` succeeds, `4000 0000 0000 0002` declines), UPI/COD support, and `ORD-...` order creation.
+- `static-site/js/profile.js` — User-scoped order list with simulated status progression (`Pending` → `Processing` → `Shipped` → `Delivered`) refreshed every 5s.
+
+> **Important:** `fetch('js/data/products.json')` requires serving over HTTP (not `file://`). Always use `npx serve static-site` or `python -m http.server`.
 
 ### Project Structure
 
