@@ -1,0 +1,23 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "name": "Arun",
+      "email": "arun@mail.com",
+      "course": "Agentic MERN"
+    },
+    {
+      "id": "2",
+      "name": "Priya",
+      "email": "priya@gmail.com",
+      "course": "React JS"
+    },
+    {
+      "name": "Rohan",
+      "email": "rohan@mail.com",
+      "course": "DA",
+      "id": "hev2Ukj8Mds"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

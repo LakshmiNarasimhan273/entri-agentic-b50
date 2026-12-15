@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import BasicApi from './components/BasicApi';
-import UserProfile from './components/UserProfile';
+import APIIntegration from './components/APIIntegration';
+// import UserProfile from './components/UserProfile';
 
 function App() {
 
@@ -12,7 +13,7 @@ function App() {
   //  // logics...  // logic run - update
   // }, []); // [](dependencies array) - unmount
 
-  const[count, setCount] = useState(0);
+  // const[count, setCount] = useState(0);
 
   // const increment = () => {
   //   setCount(count + 1);
@@ -27,7 +28,8 @@ function App() {
       {/* <h1>{count}</h1>
       <button onClick={increment}>Increase</button> */}
       {/* <BasicApi /> */}
-      <UserProfile />
+      {/* <UserProfile /> */}
+      <APIIntegration />
     </div>
   )
 }
