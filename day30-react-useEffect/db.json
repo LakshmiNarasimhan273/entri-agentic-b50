@@ -17,6 +17,12 @@
       "email": "rohan@mail.com",
       "course": "DA",
       "id": "hev2Ukj8Mds"
+    },
+    {
+      "name": "Test",
+      "email": "test@mail.com",
+      "course": "Software Testing",
+      "id": "K7CKV6uMtNI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

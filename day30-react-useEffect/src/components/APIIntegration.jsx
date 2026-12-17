@@ -8,6 +8,8 @@ function APIIntegration() {
   const [email, setEmail] = useState("");
   const [course, setCourse] = useState("");
 
+  const [editId, setEditId] = useState(null);
+
 //   API CALL - GET
   useEffect(() => {
     axios.get("http://localhost:5000/students").then(response => {
@@ -43,12 +45,40 @@ function APIIntegration() {
         setStudents(students.filter(data => data.id !== id));
     })
   }
+
+  // PUT API
+  const editStudent = (student) => {
+      setName(student.name);
+      setEmail(student.email);
+      setCourse(student.course);
+      setEditId(student.id);
+  }
+
+  // API CALL - DELETE
+  const updateStudent = (e) => {
+    e.preventDefault();
+
+    const updatedStudent = {
+      name, email, course
+    };
+
+    // API CALL
+    axios.put(`http://localhost:5000/students/${editId}`, updatedStudent)
+    .then(response => {
+      setStudents(students.map(data => data.id === editId ? response.data : data))
+    });
+
+    setName('');
+    setEmail('');
+    setCourse('');
+    setEditId(null);
+  }
   
   return (
     <div className="container mt-5">
       <h2>Student Management Dashboard</h2>
 
-      <form onSubmit={addStudent}>
+      <form onSubmit={editId ? updateStudent : addStudent}>
         <input
           placeholder="Student Name"
           value={name}
@@ -76,7 +106,7 @@ function APIIntegration() {
           required
         />
 
-        <button className="btn btn-primary">Add Student</button>
+        <button className="btn btn-success">{editId ? "Update Student" : "Add Student"}</button>
       </form>
       <hr />
       <h3>Student List</h3>
@@ -87,7 +117,11 @@ function APIIntegration() {
                 <p>{data.email}</p>
                 <p>{data.course}</p>
 
-                <button onClick={() => deleteStudent(data.id)} className="btn btn-outline-danger">Delete</button>
+               <div className="d-flex gap-2">
+                <button onClick={() => editStudent(data)} className="btn btn-primary">Edit</button>
+
+                 <button onClick={() => deleteStudent(data.id)} className="btn btn-outline-danger">Delete</button>
+               </div>
             </div>
         ))
       }
