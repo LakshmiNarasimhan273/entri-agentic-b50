@@ -1,0 +1,41 @@
+{
+  "tickets": [
+    {
+      "id": "1",
+      "title": "Laptop is not starting",
+      "description": "My office laptop is not turning on.",
+      "category": "Hardware",
+      "priority": "High",
+      "status": "Open",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "2",
+      "title": "Internet connection issue",
+      "description": "Internet connection is very slow.",
+      "category": "Network",
+      "priority": "Medium",
+      "status": "Open",
+      "createdAt": "2026-12-25"
+    },
+    {
+      "id": "3",
+      "title": "Email access problem",
+      "description": "Unable to access my company email.",
+      "category": "Software",
+      "priority": "Low",
+      "status": "Resolved",
+      "createdAt": "2026-12-24"
+    },
+    {
+      "title": "Not able to login",
+      "description": "Strong wifi still not able to log in",
+      "category": "Network",
+      "priority": "High",
+      "status": "Open",
+      "createdAt": "2026-12-26",
+      "id": "EquXr9osP14"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
